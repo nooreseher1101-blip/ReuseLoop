@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 
 const categories = ['All', 'Books', 'Clothes', 'Electronics', 'Furniture'];
 
@@ -49,6 +50,8 @@ const items = [
 ];
 
 export default function HomeScreen() {
+  const router = useRouter();
+
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -139,6 +142,7 @@ export default function HomeScreen() {
               key={item.id}
               style={styles.itemCard}
               activeOpacity={0.9}
+              onPress={() => router.push('/item-details')}
             >
               <View style={styles.imageContainer}>
                 <Image
